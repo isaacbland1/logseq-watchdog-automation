@@ -1,0 +1,15 @@
+[Unit]
+Description=Logseq Journal Watchdog Service
+After=network.target
+
+[Service]
+Type=simple
+User=isaac
+ExecStart=/home/isaac/OneDrive/System/logseq_journal_watchdog.sh
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/isaac/OneDrive/System/logs/logseq_watchdog.out
+StandardError=append:/home/isaac/OneDrive/System/logs/logseq_watchdog.err
+
+[Install]
+WantedBy=default.target
